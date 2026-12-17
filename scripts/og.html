@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 카톡 미리보기 그림(1200×630) 틀. build.mjs 가 크롬으로 찍어요. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=block">
+<script src="assets/theme.js"></script>
+<script>window.CFG=/*CFG*/null;window.OGTYPE=/*TYPE*/'market'</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Pretendard,sans-serif;position:relative}
+.serif{font-family:"Noto Serif KR",serif}
+.wm{position:absolute;right:-40px;bottom:-60px;width:620px;height:620px;object-fit:contain;opacity:.1}
+.l{position:absolute;left:96px;top:92px;right:96px}
+.eng{font-size:22px;letter-spacing:.32em;font-weight:500;text-transform:uppercase}
+.on{font-size:22px;font-weight:600;margin-top:6px;opacity:.85}
+.big{display:inline-block;font-weight:900;line-height:1.08;letter-spacing:-.01em;white-space:nowrap}
+.sub{font-size:52px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+.rule{width:150px;height:2px;margin:36px 0 26px}
+.meta{font-size:26px;font-weight:500;opacity:.85}
+.tel{font-size:28px;font-weight:700;margin-top:40px;letter-spacing:.04em}
+.tel b{font-weight:700;opacity:.7;margin-right:8px}
+/* 막대 그림 (로고가 없을 때) */
+.bars{position:absolute;right:80px;bottom:70px;display:flex;align-items:flex-end;gap:16px;opacity:.9}
+.bars i{display:block;width:42px;border-radius:8px 8px 2px 2px}
+/* 명함 */
+.mc .l{top:96px;width:470px;right:auto}
+.mc .k{font-size:24px;letter-spacing:.3em;font-weight:700}
+.mc h1{font-size:64px;font-weight:900;line-height:1.16;margin-top:22px;letter-spacing:-.01em}
+.mc p{font-size:30px;line-height:1.55;margin-top:22px;opacity:.85;word-break:keep-all}
+.mc .btn{display:inline-flex;align-items:center;gap:8px;margin-top:34px;border-radius:999px;padding:16px 30px;font-size:26px;font-weight:700}
+.c1,.c2{position:absolute;border-radius:28px;width:390px;height:520px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.c2{left:770px;top:50px;transform:rotate(8deg);padding:52px 40px}
+.c2 h3{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:700;text-align:right}
+.c2 .row{height:64px;border-radius:14px;margin-top:22px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;font-size:26px;font-weight:700}
+.c2 .ln{height:12px;border-radius:6px;margin-top:22px;opacity:.35}
+.c1{left:560px;top:108px;transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px}
+.c1::before{content:"";position:absolute;inset:12px;border-radius:20px;border:1.5px solid}
+.c1 .live{position:absolute;top:26px;right:28px;border-radius:999px;padding:4px 16px;font-size:19px;font-weight:800;background:#fff;color:#d81b47;border:1.5px solid rgba(216,27,71,.3)}
+.c1 .pf{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff}
+.c1 .lg{max-width:170px;max-height:120px;object-fit:contain}
+.c1 .pf+.lg{max-width:90px;max-height:60px;margin-top:12px}
+.c1 .nm{font-size:34px;font-weight:900;margin-top:18px;line-height:1.25;word-break:keep-all}
+.c1 .ps{font-size:20px;margin-top:16px}
+.c1 .ce{font-size:36px;font-weight:700;letter-spacing:.14em;margin-top:2px}
+.c1 .ph{font-size:32px;font-weight:700;margin-top:18px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<script>
+T.boot(C=>{
+  const v=T.theme(C.color),O=C.office,e=T.esc,t=window.OGTYPE,b=document.body;
+  const tel=O.phone||O.mobile||'';
+  const logo=O.logo?`<img class="wm" src="${e(O.logo)}" alt="">`:'';
+  const bars=(c1,c2)=>`<div class="bars">${[150,190,175,240,230,300,360].map((h,i,a)=>`<i style="height:${h}px;background:${i==a.length-1?c2:c1}"></i>`).join('')}</div>`;
+  if(t==='market'||t==='news'){
+    const dark=t==='news';
+    b.style.background=dark?`radial-gradient(90% 90% at 100% 0%,${v['--wineglow']} 0,transparent 70%),linear-gradient(160deg,${v['--wine']},${v['--wine2']})`:`radial-gradient(80% 90% at 100% 0%,#fff 0,transparent 70%),linear-gradient(160deg,${v['--paper']},${v['--paper2']})`;
+    const ink=dark?'#fff':v['--wine'],acc=dark?v['--gold']:v['--deep'];
+    b.style.color=ink;
+    b.innerHTML=(logo||bars(dark?'rgba(255,255,255,.12)':v['--pink']+'40',dark?v['--gold']:v['--pink']))+`<div class="l">
+      ${O.slogan?`<div class="eng" style="color:${acc}">${e(O.slogan)}</div>`:''}<div class="on" style="${O.slogan?'':`color:${acc};opacity:1;font-size:26px`}">${e(O.name)}</div>
+      <div class="big serif" id="big" style="margin-top:34px">${e(C.area)}</div>
+      <div class="sub serif">${dark?'부동산 뉴스':'아파트 실거래가 · 신고가'}</div>
+      <div class="rule" style="background:${acc}"></div>
+      <div class="meta">${dark?'재건축 · 분양 · 시세 소식 · 매일 새벽 모음':'국토교통부 실거래 자료 · 매일 새벽 갱신'}</div>
+      ${tel?`<div class="tel"><b style="color:${acc}">T.</b>${e(tel)}</div>`:''}</div>`;
+    // 지역 이름이 길면 글씨를 줄여요
+    const big=document.getElementById('big');
+    const fit=()=>{let fs=108;big.style.fontSize=fs+'px';while(big.scrollWidth>(logo?980:700)&&fs>56){fs-=4;big.style.fontSize=fs+'px'}};
+    fit();document.fonts.ready.then(fit);
+  }else{
+    b.className='mc';
+    b.style.background=`radial-gradient(70% 90% at 0% 0%,#fff 0,transparent 60%),linear-gradient(150deg,${v['--paper']},${v['--paper2']})`;
+    b.style.color=v['--wine'];
+    b.innerHTML=`<div class="l"><div class="k" style="color:${v['--deep']}">MOBILE CARD</div>
+      <h1 class="serif">오늘의 시세가<br>담기는 명함</h1>
+      <p>매일 새로 바뀌는 ${e(C.area)}<br>신고가와 부동산 뉴스를 한 장에</p>
+      <div class="btn" style="background:${v['--wine']};color:#fff">눌러서 뒤집어 보기</div></div>
+      <div class="c2" style="background:linear-gradient(170deg,${v['--wine']},${v['--wine2']});color:${v['--gold']}"><h3>오늘의 ${e(C.area.split('·')[0])}</h3>
+        ${[1,2,3].map(()=>`<div class="row" style="background:rgba(255,255,255,.07)">▲ 신고가</div>`).join('')}
+        <div class="ln" style="background:${v['--gold']};width:80%"></div><div class="ln" style="background:${v['--gold']};width:55%"></div></div>
+      <div class="c1 serif" style="background:linear-gradient(160deg,${v['--paper']},${v['--paper2']});color:${v['--wine']}"><style>.c1::before{border-color:${v['--pink']}88}</style>
+        <span class="live" style="font-family:Pretendard">▲ LIVE</span>
+        ${O.photo?`<img class="pf" src="${e(O.photo)}" alt="" style="box-shadow:0 0 0 2px ${v['--pink']}">`:''}${O.logo?`<img class="lg" src="${e(O.logo)}" alt="">`:''}
+        <div class="nm">${e(O.name)}</div>
+        ${O.ceo?`<div class="ps" style="color:${v['--deep']}">${e(O.position||'대표 공인중개사')}</div><div class="ce">${e(O.ceo)}</div>`:''}
+        ${(O.mobile||O.phone)?`<div class="ph">${e(O.mobile||O.phone)}</div>`:''}</div>`;
+    const nm=document.querySelector('.nm');let fs=34;while(nm.scrollHeight>90&&fs>22){fs-=2;nm.style.fontSize=fs+'px'}
+  }
+  document.fonts.ready.then(()=>document.title='ready');
+});
+</script>
+</body>
+</html>

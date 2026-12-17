@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실거래가·뉴스·명함 설정 도우미</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap">
+<script src="assets/theme.js"></script>
+<style>
+:root{color-scheme:light;--pink:#1f5fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg,#f5f7fb);color:var(--ink,#1a1d24);font:16px/1.6 Pretendard,"Malgun Gothic",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header{background:linear-gradient(160deg,var(--hd1),var(--pink) 55%,var(--hd3));color:var(--on);padding:26px 0 30px;margin-bottom:22px}
+header h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+header p{margin:0;opacity:.9;font-size:15px}
+.step{background:var(--card,#fff);border:1px solid var(--line,#e3e7ef);border-radius:18px;padding:18px 18px 20px;margin-bottom:16px}
+.step h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+.step h2 i{font-style:normal;background:var(--pink);color:var(--on);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px;flex:none}
+.step>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+label small{font-weight:500;color:var(--mute)}
+input[type=text],input[type=tel],input[type=url],select{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:46px}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--pink) 35%,transparent);border-color:var(--pink)}
+.req{color:#d81b47}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw input[type=color]{width:42px;height:42px;border:0;padding:0;background:none;cursor:pointer}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fbox{border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;position:relative}
+.fbox img{max-width:100%;max-height:110px;display:block;margin:6px auto;border-radius:8px}
+.fbox.ph img{width:110px;height:110px;object-fit:cover;border-radius:50%}
+.fbox input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fbox b{display:block}
+.fbox small{color:var(--mute);word-break:break-all}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 14px;cursor:pointer;min-height:44px;color:var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:var(--on)}
+.btn.big{width:100%;min-height:58px;font-size:18px;border-radius:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1}
+.dongs{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:4px 0;margin:8px 0}
+.dongs label{margin:0;font-weight:500;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;background:#fff}
+.dongs input{display:none}
+.dongs label:has(input:checked){background:var(--pink);color:var(--on);border-color:var(--pink)}
+.rg{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:color-mix(in srgb,var(--soft) 40%,#fff)}
+.rg h3{margin:0;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.grp{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;background:#fff}
+.grp input{flex:0 0 150px;min-height:40px;padding:6px 10px}
+.grp span{flex:1;font-size:13px;color:var(--mute)}
+.grp button{border:0;background:var(--soft);border-radius:8px;min-width:34px;min-height:34px;cursor:pointer;font:inherit}
+.tip{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.err{color:#d81b47;font-weight:700;font-size:14px;margin:10px 0 0}
+pre{background:#1a1d24;color:#e6e9f0;border-radius:12px;padding:12px;font-size:12px;overflow:auto;max-height:260px}
+/* 미리보기 */
+.pv{display:grid;grid-template-columns:1fr 200px;gap:14px;align-items:start}
+@media(max-width:560px){.pv{grid-template-columns:1fr}}
+.pvh{border-radius:14px;background:linear-gradient(160deg,var(--hd1),var(--pink) 55%,var(--hd3));color:var(--on);padding:14px 16px}
+.pvh b{font-size:20px;display:block;line-height:1.2;margin:6px 0 10px}
+.pvh span{display:inline-block;background:var(--on);color:var(--pink2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}
+.pvc{border-radius:16px;background:linear-gradient(160deg,var(--paper),var(--paper2));color:var(--wine);text-align:center;padding:16px 10px;font-family:"Noto Serif KR",serif;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);position:relative}
+.pvc::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--pink) 45%,transparent);border-radius:11px}
+.pvc img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.pvc .n{font-weight:900;font-size:16px;margin-top:6px}
+.pvc .p{font-size:11px;color:var(--deep);margin-top:6px}
+.pvc .c{font-weight:700;font-size:17px;letter-spacing:.1em}
+.pvb{margin-top:8px;border-radius:12px;background:linear-gradient(170deg,var(--wine),var(--wine2));color:var(--gold);font-size:12px;padding:10px;font-family:"Noto Serif KR",serif}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+  <h1>실거래가·뉴스·명함 설정 도우미</h1>
+  <p>빈칸을 채우고 맨 아래 <b>config.json 받기</b>를 누르세요. 받은 파일을 내 GitHub 저장소에 올리면 끝이에요.</p>
+</div></header>
+<div class="wrap">
+
+<section class="step">
+  <h2><i>1</i>사무소 정보</h2>
+  <p>명함과 페이지 아래쪽에 들어가요. <span class="req">*</span> 표시만 꼭 채우면 돼요.</p>
+  <label for="name">사무소 이름 <span class="req">*</span></label><input type="text" id="name" placeholder="예: 투데이부동산중개법인">
+  <div class="grid">
+    <div><label for="ceo">대표 이름</label><input type="text" id="ceo" placeholder="예: 홍길동"></div>
+    <div><label for="position">직함 <small>(명함에 보여요)</small></label><input type="text" id="position" placeholder="대표 공인중개사"></div>
+    <div><label for="phone">사무실 전화</label><input type="tel" id="phone" placeholder="예: 02-123-4567"></div>
+    <div><label for="mobile">휴대폰</label><input type="tel" id="mobile" placeholder="예: 010-1234-5678"></div>
+    <div><label for="regNo">중개사무소 등록번호</label><input type="text" id="regNo" placeholder="예: 11650-2025-00000"></div>
+    <div><label for="bizNo">사업자등록번호 <small>(선택)</small></label><input type="text" id="bizNo" placeholder="예: 123-45-67890"></div>
+  </div>
+  <label for="address">사무실 주소</label><input type="text" id="address" placeholder="예: 서울시 서초구 신반포로3길 8, 1층">
+  <label for="kakao">카카오톡 오픈채팅 주소 <small>(선택, 노란 '카톡 상담' 버튼이 생겨요)</small></label><input type="url" id="kakao" placeholder="https://open.kakao.com/o/...">
+  <label for="slogan">영문 문구 <small>(선택, 명함 이름 아래 작은 글씨. 예: TRUSTED ADVISOR)</small></label><input type="text" id="slogan">
+  <label for="callMobile">명함의 큰 '전화 상담하기' 버튼은</label>
+  <select id="callMobile"><option value="1">휴대폰으로 연결</option><option value="0">사무실 전화로 연결</option></select>
+</section>
+
+<section class="step">
+  <h2><i>2</i>로고·사진 <small style="font-weight:500;font-size:13px;color:var(--mute)">(선택)</small></h2>
+  <p>여기서 고른 파일을 <b>그대로</b> 저장소에 같이 올려 주세요. 사진은 얼굴이 가운데 오는 정사각형에 가까운 사진이 예뻐요.</p>
+  <div class="files">
+    <div class="fbox" id="logoBox"><b>로고 고르기</b><small id="logoName">PNG 권장 (배경 투명)</small><img id="logoImg" hidden alt=""><input type="file" id="logoFile" accept="image/*" aria-label="로고 파일"></div>
+    <div class="fbox ph" id="photoBox"><b>대표 사진 고르기</b><small id="photoName">JPG / PNG</small><img id="photoImg" hidden alt=""><input type="file" id="photoFile" accept="image/*" aria-label="대표 사진 파일"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" type="button" id="logoClear">로고 빼기</button><button class="btn" type="button" id="photoClear">사진 빼기</button></div>
+</section>
+
+<section class="step">
+  <h2><i>3</i>색 고르기</h2>
+  <p>색 하나만 고르면 페이지와 명함 앞뒤 색이 자동으로 맞춰져요. 로고 색과 비슷하게 고르면 좋아요.</p>
+  <div class="sw" id="sw"></div>
+  <div class="pv" style="margin-top:14px">
+    <div class="pvh"><small id="pvN">사무소 이름</small><b id="pvA">우리 동네 아파트<br>실거래가 · 신고가</b><span>시세 상담</span></div>
+    <div><div class="pvc"><img id="pvP" hidden alt=""><div class="n" id="pvN2">사무소 이름</div><div class="p" id="pvPos">대표 공인중개사</div><div class="c" id="pvC"></div></div><div class="pvb">▲ 오늘의 신고가</div></div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><i>4</i>지역 고르기 <span class="req">*</span></h2>
+  <p>시·도와 시·군·구를 고르고 <b>추가</b>를 누르세요. 여러 곳을 추가할 수 있어요.</p>
+  <div class="row">
+    <div><label for="sido">시·도</label><select id="sido"></select></div>
+    <div><label for="sgg">시·군·구</label><select id="sgg"></select></div>
+    <div style="flex:0 0 auto"><button class="btn main" type="button" id="addR">추가</button></div>
+  </div>
+  <div id="regions"></div>
+  <div class="tip">각 지역에서 <b>① 구 전체를 버튼 하나로</b> 하거나, <b>② 동을 골라</b> 버튼을 만들 수 있어요. 동 버튼과 '구 전체' 버튼을 같이 만들면, 구 전체 버튼에는 나머지 동이 들어가요.</div>
+  <h3 style="margin:18px 0 0;font-size:16px">페이지 위쪽 지역 버튼</h3>
+  <div id="groups"><p class="tip">아직 버튼이 없어요. 위에서 지역을 추가하세요.</p></div>
+  <p class="tip" id="many" hidden>버튼이 많으면 화면이 복잡해요. 4~6개 정도가 보기 좋아요. 가까운 동은 한꺼번에 골라 ② 버튼으로 묶어 보세요.</p>
+  <label for="area">지역 이름 (짧게) <small>제목에 들어가요. 예: 반포·잠원</small></label><input type="text" id="area">
+</section>
+
+<section class="step">
+  <h2><i>5</i>뉴스 검색어 더하기 <small style="font-weight:500;font-size:13px;color:var(--mute)">(선택)</small></h2>
+  <p>지역 버튼 이름으로 뉴스를 자동으로 찾아요. 꼭 넣고 싶은 단지·역 이름이 있으면 쉼표로 적어 주세요.</p>
+  <input type="text" id="extra" placeholder="예: 원베일리, 고속터미널역">
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-weight:600"><input type="checkbox" id="shop" style="width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none"> 상가 실거래가 페이지도 만들기 (상가 전문이면 체크)</label>
+  <p class="tip" style="margin-top:4px">공공데이터포털에서 "국토교통부_상업업무용 부동산 매매 실거래가 자료"도 활용신청해 주세요. 인증키는 같은 키를 그대로 써요. 주소는 …/shop.html 이에요.</p>
+</section>
+
+<section class="step">
+  <h2><i>6</i>파일 받기</h2>
+  <p id="msg">빈칸을 채우면 버튼이 켜져요.</p>
+  <button class="btn main big" type="button" id="dl">config.json 받기</button>
+  <p class="err" id="err" hidden></p>
+  <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mute);font-size:14px">내용 보기 / 예전 파일 불러오기</summary>
+    <pre id="out"></pre>
+    <label for="load">예전에 받은 config.json 불러와서 고치기</label><input type="file" id="load" accept=".json,application/json">
+  </details>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),esc=T.esc;
+const COLORS=['#1f5fd1','#3b3f9e','#0f7c7a','#2e7d4f','#c88f9d','#d6336c','#e8590c','#f2b705','#8a6a1c','#5b3a29','#334155'];
+let REG={},S={color:'#1f5fd1',logo:'',photo:'',regions:[],groups:[]};
+const shortN=n=>n.split(/\s+/).pop();
+
+// 색
+function drawSw(){$('sw').innerHTML=COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="${c}" aria-pressed="${c===S.color}"></button>`).join('')+`<input type="color" id="pick" value="${S.color}" aria-label="직접 고르기">`;
+  $('pick').oninput=e=>{S.color=e.target.value;upd()}}
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b){S.color=b.dataset.c;upd()}};
+
+// 파일
+function pickFile(kind){const f=$(kind+'File').files[0];if(!f)return;
+  if(/[\/\\]/.test(f.name)){return}S[kind]=f.name;const u=URL.createObjectURL(f);$(kind+'Img').src=u;$(kind+'Img').hidden=false;$(kind+'Name').textContent=f.name;if(kind==='photo'){$('pvP').src=u}upd()}
+$('logoFile').onchange=()=>pickFile('logo');$('photoFile').onchange=()=>pickFile('photo');
+$('logoClear').onclick=()=>{S.logo='';$('logoImg').hidden=true;$('logoName').textContent='PNG 권장 (배경 투명)';upd()};
+$('photoClear').onclick=()=>{S.photo='';$('photoImg').hidden=true;$('photoName').textContent='JPG / PNG';upd()};
+
+// 지역
+fetch('assets/regions.json').then(r=>r.json()).then(d=>{REG=d;
+  $('sido').innerHTML=Object.keys(d).map(k=>`<option>${esc(k)}</option>`).join('');
+  $('sido').value='서울특별시';fillSgg();drawRegions();});
+function fillSgg(){$('sgg').innerHTML=(REG[$('sido').value]||[]).map(x=>`<option value="${x.c}">${esc(x.n)}</option>`).join('')}
+$('sido').onchange=fillSgg;
+const findR=c=>{for(const sd in REG){const x=REG[sd].find(x=>x.c===c);if(x)return{...x,sd}}return null};
+const sdShort=sd=>sd.replace(/특별자치시|특별자치도|특별시|광역시|도$/,'').replace(/^(충청|전라|경상)(북|남)$/,(m,a,b)=>({충청:'충',전라:'전',경상:'경'}[a]+b))||sd;
+$('addR').onclick=()=>{const c=$('sgg').value;if(!c||S.regions.some(r=>r.code===c))return;const x=findR(c);
+  S.regions.push({code:c,name:`${sdShort(x.sd)} ${x.n}`});drawRegions();upd()};
+function drawRegions(){
+  $('regions').innerHTML=S.regions.map((r,i)=>{const x=findR(r.code)||{d:[]};return `<div class="rg" data-i="${i}"><h3>${esc(r.name)} <small style="color:var(--mute);font-weight:500">코드 ${r.code}</small><button class="btn" type="button" data-del="${i}" style="min-height:34px;padding:4px 10px">지역 빼기</button></h3>
+    <div class="row" style="margin-top:8px"><button class="btn" type="button" data-whole="${i}">① ${esc(shortN(x.n||r.name))} 전체를 버튼 하나로</button></div>
+    <div class="dongs" id="dg${i}">${[...new Set(x.d.map(d=>d.replace(/동\d+가$/,'동')))].map(d=>`<label><input type="checkbox" value="${esc(d)}">${esc(d)}</label>`).join('')}</div>
+    <div class="row"><button class="btn main" type="button" data-pick="${i}">② 고른 동으로 버튼 만들기</button><button class="btn" type="button" data-each="${i}">고른 동을 하나씩 버튼으로</button></div></div>`}).join('');
+}
+$('regions').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.del!=null){const r=S.regions.splice(+d.del,1)[0];S.groups=S.groups.filter(g=>g.code!==r.code)}
+  else if(d.whole!=null){const r=S.regions[+d.whole];if(!S.groups.some(g=>g.code===r.code&&!g.dongs.length)){const dong=S.groups.some(g=>g.code===r.code);S.groups.push({name:shortN(r.name)+(dong?' 기타':''),code:r.code,dongs:[]})}}
+  else{const i=+(d.pick??d.each),r=S.regions[i],ch=[...document.querySelectorAll(`#dg${i} input:checked`)].map(x=>x.value);if(!ch.length){alert('동을 먼저 눌러서 골라 주세요');return}
+    const nm=ds=>ds.map(x=>{const b=x.replace(/\d*(동|가)$/,'');return b.length>=2?b:x}).join('·');
+    const add=(name,ds)=>{const g=S.groups.find(g=>g.name===name&&g.code===r.code&&g.dongs.length);if(g)g.dongs=[...new Set([...g.dongs,...ds])];else S.groups.push({name,code:r.code,dongs:ds})};
+    if(d.each!=null)ch.forEach(x=>add(nm([x]),[x]));else add(nm(ch),ch);
+    document.querySelectorAll(`#dg${i} input:checked`).forEach(x=>x.checked=false)}
+  drawRegions();drawGroups();upd()};
+function drawGroups(){
+  $('many').hidden=S.groups.length<=7;
+  $('groups').innerHTML=S.groups.length?S.groups.map((g,i)=>`<div class="grp"><input type="text" value="${esc(g.name)}" data-n="${i}" aria-label="버튼 이름"><span>${g.dongs.length?esc(g.dongs.join(', ')):`${esc((S.regions.find(r=>r.code===g.code)||{}).name||g.code)} ${S.groups.some(h=>h!==g&&h.code===g.code)?'나머지 동':'전체'}`}</span><button type="button" data-up="${i}" aria-label="위로">↑</button><button type="button" data-x="${i}" aria-label="삭제">✕</button></div>`).join(''):'<p class="tip">아직 버튼이 없어요. 위에서 지역을 추가하세요.</p>';
+}
+$('groups').oninput=e=>{const n=e.target.dataset.n;if(n!=null){S.groups[+n].name=e.target.value;upd(true)}};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x!=null)S.groups.splice(+b.dataset.x,1);
+  if(b.dataset.up!=null){const i=+b.dataset.up;if(i>0)[S.groups[i-1],S.groups[i]]=[S.groups[i],S.groups[i-1]]}
+  drawGroups();upd()};
+let areaTouched=false;$('area').oninput=()=>{areaTouched=true;upd(true)};
+
+// 결과
+const F=['name','ceo','position','phone','mobile','regNo','bizNo','address','kakao','slogan'];
+F.forEach(f=>$(f).oninput=()=>upd(true));$('callMobile').onchange=()=>upd(true);$('extra').oninput=()=>upd(true);$('shop').onchange=()=>upd(true);
+function build(){
+  const o={};F.forEach(f=>o[f]=$(f).value.trim());if(!o.position)o.position='대표 공인중개사';
+  o.callMobile=$('callMobile').value==='1';o.logo=S.logo;o.photo=S.photo;
+  const groups=S.groups.filter(g=>g.name.trim()).map(g=>g.dongs.length?{name:g.name.trim(),code:g.code,dongs:g.dongs}:{name:g.name.trim(),code:g.code});
+  // 버튼을 하나도 안 만들었으면 추가한 지역 전체를 버튼으로
+  const area=$('area').value.trim();
+  const extra=$('extra').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  const c={office:o,area,color:S.color,regions:S.regions,groups};
+  if(extra.length)c.news={extra};
+  if($('shop').checked)c.shop=true;
+  return c;
+}
+function upd(soft){
+  if(!areaTouched){const ns=(S.groups.length?S.groups.map(g=>g.name):S.regions.map(r=>shortN(r.name))).filter(n=>!/기타|나머지/.test(n));$('area').value=ns.slice(0,3).join('·')}
+  T.theme(S.color);if(!soft)drawSw();
+  const c=build();$('out').textContent=JSON.stringify(c,null,2);
+  $('pvN').textContent=$('pvN2').textContent=c.office.name||'사무소 이름';$('pvPos').textContent=c.office.position;$('pvC').textContent=c.office.ceo;
+  $('pvA').innerHTML=`${esc(c.area||'우리 동네')} 아파트<br>실거래가 · 신고가`;$('pvP').hidden=!S.photo;
+  const miss=[!c.office.name&&'사무소 이름',!c.regions.length&&'지역'].filter(Boolean);
+  $('msg').textContent=miss.length?`아직 비어 있어요: ${miss.join(', ')}`:`준비됐어요! 받은 config.json${S.logo||S.photo?'과 '+[S.logo,S.photo].filter(Boolean).join(', '):''} 파일을 저장소에 올리세요.`;
+}
+$('dl').onclick=()=>{const c=build();const miss=[!c.office.name&&'사무소 이름',!c.regions.length&&'지역'].filter(Boolean);
+  if(miss.length){$('err').hidden=false;$('err').textContent=`${miss.join(', ')}을(를) 먼저 채워 주세요.`;return}$('err').hidden=true;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));a.download='config.json';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)};
+
+// 예전 설정 불러오기 (내 사이트의 setup.html 이면 지금 설정을 자동으로 불러와요)
+function loadCfg(c){if(!c||!c.office)return;F.forEach(f=>$(f).value=c.office[f]||'');$('callMobile').value=c.office.callMobile===false?'0':'1';
+  S.color=c.color||S.color;S.logo=c.office.logo||'';S.photo=c.office.photo||'';S.regions=c.regions||[];
+  if(S.logo){$('logoName').textContent=S.logo;$('logoImg').src=S.logo;$('logoImg').hidden=false}
+  if(S.photo){$('photoName').textContent=S.photo;$('photoImg').src=S.photo;$('photoImg').hidden=false;$('pvP').src=S.photo}
+  S.groups=[];(c.groups||[]).forEach(g=>{const ds=[...new Set((g.dongs||[]).map(d=>d.replace(/동\d+가$/,'동')))];const m=S.groups.find(h=>h.name===g.name&&h.code===(g.code||'')&&!!h.dongs.length===!!ds.length);if(m)m.dongs=[...new Set([...m.dongs,...ds])];else S.groups.push({name:g.name,code:g.code||'',dongs:ds})});
+  if(!S.groups.length&&c.dongs)c.dongs.forEach(d=>{const n=d.group||d.name;let g=S.groups.find(x=>x.name===n);if(!g)S.groups.push(g={name:n,code:d.code||'',dongs:[]});if(d.code)g.code=d.code;else{g.dongs.push(d.name);if(!g.code&&S.regions.length===1)g.code=S.regions[0].code}});
+  if(c.area){$('area').value=c.area;areaTouched=true}if(c.news&&c.news.extra)$('extra').value=c.news.extra.join(', ');$('shop').checked=c.shop===true;
+  drawRegions();drawGroups();upd()}
+$('load').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{loadCfg(JSON.parse(t))}catch(x){alert('config.json 을 읽지 못했어요')}})};
+fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{if(c&&c.office&&c.office.name)loadCfg(c)}).catch(()=>{});
+upd();
+</script>
+</body>
+</html>

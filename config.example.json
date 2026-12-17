@@ -1,0 +1,25 @@
+{
+  "office": {
+    "name": "투데이부동산중개법인",
+    "ceo": "이소연",
+    "position": "대표 공인중개사",
+    "phone": "02-534-5949",
+    "mobile": "010-6621-5250",
+    "regNo": "11650-2025-00204",
+    "bizNo": "",
+    "address": "서울시 서초구 신반포로3길 8, B156 (반포동, 반포프라자)",
+    "kakao": "https://open.kakao.com/o/skDZQKUi",
+    "slogan": "TODAY TRUSTED ADVISOR",
+    "callMobile": true,
+    "logo": "logo.png",
+    "photo": "profile.jpg"
+  },
+  "area": "반포·잠원",
+  "color": "#d4a83a",
+  "regions": [{ "code": "11650", "name": "서울 서초구" }],
+  "groups": [
+    { "name": "반포", "code": "11650", "dongs": ["반포동"] },
+    { "name": "잠원", "code": "11650", "dongs": ["잠원동"] },
+    { "name": "서초·방배", "code": "11650", "dongs": ["서초동", "방배동"] }
+  ]
+}

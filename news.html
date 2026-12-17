@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 뉴스</title>
+<!--META-->
+<meta name="theme-color" content="#222">
+<link rel="icon" href="data:,">
+<script src="assets/theme.js"></script>
+<script>window.CFG=/*CFG*/null</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--pink:#1f5fd1;--on:#fff;--up:light-dark(#d81b47,#ff6b8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,var(--hd1),var(--pink) 55%,var(--hd3));color:var(--on);padding:22px 0 26px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:76px;aspect-ratio:3/2;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:12px;overflow:hidden;flex:none;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.oname{font-size:14px;font-weight:600;opacity:.95}
+.blank{border:1px dashed currentColor;border-radius:6px;padding:0 6px;opacity:.75;font-weight:500}
+.share{background:color-mix(in srgb,var(--on) 14%,transparent);border:0;border-radius:999px;padding:8px 14px;color:var(--on);cursor:pointer;min-height:40px;font-size:14px;font-weight:600}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:14px 0 16px;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--statbg);border-radius:14px;padding:10px 12px}
+.stat small{display:block;font-size:13px;opacity:.9}
+.stat b{font-size:24px;letter-spacing:-.02em}.stat b span{font-size:14px;font-weight:600;margin-left:2px}
+.src{font-size:13px;opacity:.85;margin:12px 0}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--on);color:var(--pink2);border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;min-height:44px}
+main{padding:28px 16px 40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--on)}
+input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;min-height:44px;width:100%;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.day{font-size:14px;font-weight:700;color:var(--mute);margin:18px 2px 8px}
+.nitem{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:inherit}
+.nitem:hover{border-color:var(--pink)}
+.nitem b{display:block;font-size:17px;line-height:1.4;font-weight:700;word-break:keep-all}
+.nitem p{margin:6px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nitem small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px;color:var(--mute)}
+.ntag{background:var(--soft);color:var(--pink2);border-radius:999px;padding:1px 8px;font-weight:700}
+.more{display:block;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font-weight:700;cursor:pointer;min-height:48px;margin-top:8px;color:var(--pink2)}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.link2{display:inline-flex;align-items:center;margin-left:6px;background:var(--statbg);color:var(--on);border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none;min-height:44px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color:var(--mute)}
+footer p{margin:0 0 6px}
+.office{margin-top:14px;color:var(--ink);line-height:1.8}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:560px){.stat b{font-size:20px}.link2{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo" id="logo">로고</div><div class="oname" id="oname"></div></div>
+      <button class="share" id="shareTop" type="button">공유</button>
+    </div>
+    <h1 id="h1"></h1>
+    <div class="stats" id="stats"></div>
+    <p class="src">재건축 · 분양 · 시세 소식 · 매일 새벽 갱신</p>
+    <a class="call" id="call" href="#">상담 <span id="callNo"></span></a><a class="link2" href="./">실거래가 보기</a><a class="link2" href="card.html">명함</a>
+  </div>
+</header>
+<main class="wrap" style="padding-top:28px;padding-bottom:40px">
+  <div class="chips" id="regions"></div>
+  <input id="q" type="search" placeholder="단지명·키워드 검색 (예: 재건축, 분양)" aria-label="뉴스 검색">
+  <div id="list"><p class="empty">불러오는 중…</p></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="asof"></p>
+    <p>· 구글 뉴스에서 제목에 <span id="areaN"></span> 지역 이름이 들어간 부동산 기사를 모았어요. 같은 소식은 하나만 보여 주고, 최근 30일 기사만 남겨요.</p>
+    <p>· 기사를 누르면 언론사 원문으로 이동해요. 기사의 저작권은 각 언론사에 있어요.</p>
+    <div class="office" id="office"></div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+T.boot(CFG=>{
+const OFFICE=CFG.office;
+const REG=CFG.groups;
+const $=id=>document.getElementById(id);
+const esc=T.esc;
+const DOW='일월화수목금토';
+const st={reg:-1,q:'',shown:20};
+let NEWS=[];
+
+document.title=`${CFG.area} 부동산 뉴스`;$('h1').innerHTML=esc(CFG.area)+'<br>부동산 뉴스';$('areaN').textContent=REG.join('·');
+$('oname').textContent=OFFICE.logo?'':OFFICE.name;
+if(OFFICE.logo){$('logo').innerHTML=`<img alt="${esc(OFFICE.name)} 로고" src="${esc(OFFICE.logo)}">`;document.querySelector('link[rel=icon]').href=OFFICE.logo}else $('logo').remove();
+const PH=OFFICE.phone||OFFICE.mobile||'';$('callNo').textContent=PH;if(PH)$('call').href='tel:'+PH.replace(/[^0-9]/g,'');else $('call').remove();
+if(CFG.shop)document.querySelector('a.link2[href="card.html"]').insertAdjacentHTML('beforebegin','<a class="link2" href="shop.html">상가 실거래가</a>');
+$('office').textContent=[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo,OFFICE.address,OFFICE.phone].filter(Boolean).join(' · ');
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+$('shareTop').onclick=async()=>{const t=`${OFFICE.name} ${CFG.area} 부동산 뉴스`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
+
+// 한국 시간 기준 날짜
+const kst=iso=>new Date(Date.parse(iso)+9*36e5);
+const dayKey=iso=>kst(iso).toISOString().slice(0,10);
+const dayLabel=iso=>{const t=kst(iso);return `${t.getUTCMonth()+1}월 ${t.getUTCDate()}일 (${DOW[t.getUTCDay()]})`};
+const ago=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;if(m<60)return Math.max(1,Math.round(m))+'분 전';if(m<1440)return Math.round(m/60)+'시간 전';const t=kst(iso);return `${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`};
+const pad=n=>String(n).padStart(2,'0');
+
+function render(){
+  [...$('regions').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==st.reg));
+  const q=st.q.trim();
+  const L=NEWS.filter(x=>(st.reg<0||(x.a||[]).includes(st.reg))&&(!q||(x.t+' '+x.d).includes(q)));
+  if(!L.length){$('list').innerHTML=`<p class="empty">${NEWS.length?'조건에 맞는 기사가 없어요.':'아직 모은 기사가 없어요. 내일 새벽에 다시 확인해 주세요.'}</p>`;return}
+  let h='',last='';
+  for(const x of L.slice(0,st.shown)){
+    const k=dayKey(x.p);if(k!==last){h+=`<div class="day">${dayLabel(x.p)}</div>`;last=k}
+    h+=`<a class="nitem" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.t)}</b>${x.d?`<p>${esc(x.d)}</p>`:''}<small>${(x.a||[]).map(i=>`<span class="ntag">${esc(REG[i])}</span>`).join('')}<span>${esc(x.s)} · ${ago(x.p)}</span></small></a>`;
+  }
+  if(L.length>st.shown)h+=`<button type="button" class="more" id="more">기사 더보기 (${L.length-st.shown}건 남음)</button>`;
+  $('list').innerHTML=h;
+  if($('more'))$('more').onclick=()=>{st.shown+=20;render()};
+}
+
+$('regions').innerHTML=['전체',...REG].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}" aria-pressed="${i==0}">${n}</button>`).join('');
+if(REG.length<2)$('regions').hidden=true;
+$('regions').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.reg=+b.dataset.r;st.shown=20;render()};
+$('q').oninput=e=>{st.q=e.target.value;st.shown=20;render()};
+
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).then(n=>{
+  NEWS=(n.items||[]).filter(x=>/^https?:\/\//.test(x.u)).sort((a,b)=>b.p.localeCompare(a.p));
+  const today=dayKey(new Date().toISOString()),wk=Date.now()-7*864e5;
+  $('stats').innerHTML=[['오늘 기사',NEWS.filter(x=>dayKey(x.p)===today).length],['최근 7일',NEWS.filter(x=>Date.parse(x.p)>wk).length],['재건축·분양',NEWS.filter(x=>Date.parse(x.p)>wk&&/재건축|재개발|분양|청약|정비/.test(x.t)).length]].map(([l,v])=>`<div class="stat"><small>${l}</small><b>${v}<span>건</span></b></div>`).join('');
+  // 지역 버튼에 기사 수 표시, 기사가 없는 지역 버튼은 숨겨요
+  [...$('regions').children].forEach(b=>{const r=+b.dataset.r;const c=r<0?NEWS.length:NEWS.filter(x=>(x.a||[]).includes(r)).length;b.textContent=`${r<0?'전체':REG[r]} ${c}`;b.hidden=r>=0&&!c});
+  if(n.updated)$('asof').textContent='마지막 갱신 '+new Date(n.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  render();
+}).catch(()=>{$('list').innerHTML='<p class="empty">아직 모은 뉴스가 없어요. 잠시 후 다시 열어 주세요.</p>'});
+});
+</script>
+</body>
+</html>

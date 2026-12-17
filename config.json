@@ -1,0 +1,21 @@
+{
+  "office": {
+    "name": "",
+    "ceo": "",
+    "position": "대표 공인중개사",
+    "phone": "",
+    "mobile": "",
+    "regNo": "",
+    "bizNo": "",
+    "address": "",
+    "kakao": "",
+    "slogan": "",
+    "callMobile": true,
+    "logo": "",
+    "photo": ""
+  },
+  "area": "",
+  "color": "#1f5fd1",
+  "regions": [],
+  "groups": []
+}
