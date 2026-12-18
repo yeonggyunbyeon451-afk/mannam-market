@@ -1,21 +1,42 @@
 {
   "office": {
-    "name": "",
-    "ceo": "",
+    "name": "만남공인중개사사무소",
+    "ceo": "변영균",
     "position": "대표 공인중개사",
     "phone": "",
-    "mobile": "",
+    "mobile": "010-3469-0621",
     "regNo": "",
     "bizNo": "",
-    "address": "",
+    "address": "경기도 성남시 분당구 성남대로 165, 천사의도시1차 114호",
     "kakao": "",
-    "slogan": "",
+    "slogan": "분당 미금역 20년 이상 중개 전문가",
     "callMobile": true,
     "logo": "",
     "photo": ""
   },
-  "area": "",
+  "area": "분당 미금역",
   "color": "#1f5fd1",
-  "regions": [],
-  "groups": []
+  "regions": [
+    {
+      "code": "41135",
+      "name": "성남시 분당구"
+    }
+  ],
+  "groups": [
+    {
+      "name": "금곡동",
+      "code": "41135",
+      "dongs": ["금곡동"]
+    },
+    {
+      "name": "구미동",
+      "code": "41135",
+      "dongs": ["구미동"]
+    },
+    {
+      "name": "정자동",
+      "code": "41135",
+      "dongs": ["정자동"]
+    }
+  ]
 }
