@@ -127,8 +127,10 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
     <section class="face front" aria-label="명함 앞면">
       <span class="badge" id="fBadge">▲ 오늘의 신고가</span>
       <img class="pf" id="photo" alt="대표 사진" hidden>
-      <img class="logo" id="logo" alt="로고" hidden>
-      <h1 class="serif" id="fName"></h1>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 4px;width:100%">
+  <img class="logo" id="logo" alt="로고" style="width:42px;margin:0;flex-shrink:0" hidden>
+  <h1 class="serif" id="fName" style="font-size:clamp(17px,5.5vw,24px);margin:0"></h1>
+</div>
       <div class="kind serif" id="fKind"></div>
       <div class="orn"><i></i></div>
       <div class="who serif"><span id="fPos"></span><b id="fCeo"></b></div>
