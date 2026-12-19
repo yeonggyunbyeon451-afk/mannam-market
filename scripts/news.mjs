@@ -14,18 +14,25 @@ const OUT = new URL('data/news.json', ROOT);
 const LOCAL = /분당|미금역/;
 const SEONGNAM = /성남(?:시)?/;
 // 동 이름의 접미사를 제거하지 않아요. 구미(경북), 금곡(타 지역)과 구별합니다.
-const AREAS = cfg.groups.map(g => [...new Set(g.dongs.length ? g.dongs : [g.name])]);
+// 분당구로 설정된 동만 지역 단지명으로도 분류합니다. 타 지역 동명·마을명은 기존 지역 확인 조건으로 차단합니다.
+const ALIASES = {
+  금곡동: ['청솔마을'],
+  구미동: ['까치마을', '하얀마을', '무지개마을'],
+  정자동: ['정든마을', '상록마을', '한솔마을', '느티마을', '더샵 분당하이스트'],
+};
+const AREAS = cfg.groups.map(g => [...new Set([...(g.dongs.length ? g.dongs : [g.name]), ...(g.code === '41135' ? ALIASES[g.name] || [] : [])])]);
 const OUTSIDE = /경북|경상북도|구미시|형곡(?:동)?|구미옥계|인천|부산|남양주|양산|수원|화성|진주|울산|대구|광주광역시|서울|용인|고양|안산|천안|포항|경산/;
 const QUERIES = cfg.news.queries.length ? cfg.news.queries : (() => {
   const q = new Set();
   AREAS.forEach(ws => ws.forEach(w => {
     q.add('"분당" "' + w + '" 부동산');
     q.add('"성남" "' + w + '" 아파트');
-    q.add('"분당" "' + w + '" 재건축');
+    // 같은 동명·마을명이 있는 다른 시군이 검색되는 것을 줄입니다.
+    if (/동$/.test(w)) q.add('"분당" "' + w + '" 재건축');
   }));
   ['분당 아파트', '분당 재건축', '분당 부동산', '미금역 부동산'].forEach(w => q.add(w));
   cfg.news.extra.forEach(w => q.add(w));
-  return [...q].slice(0, 24);
+  return [...q].slice(0, 36);
 })();
 console.log('검색어:', QUERIES.join(', '));
 console.log('지역 낱말:', AREAS.map((w, i) => `${cfg.groups[i].name}=[${w.join(',')}]`).join(' '));
@@ -108,6 +115,11 @@ for (const x of [...found, ...old].sort((a, b) => b.p.localeCompare(a.p))) {
   if (seenU.has(x.u) || seenT.has(nt) || items.some(k => sameStory(k, x))) continue;
   seenU.add(x.u); seenT.add(nt); items.push(x);
 }
-const outItems = items.slice(0, KEEP_MAX);
+// 분당 전체 기사가 많아도 지역별 확인 기사를 최대 10건씩 먼저 확보합니다.
+const priority = new Set();
+for (let i = 0; i < AREAS.length; i++) {
+  for (const x of items.filter(x => x.a.includes(i)).slice(0, 10)) priority.add(x);
+}
+const outItems = [...priority, ...items.filter(x => !priority.has(x))].slice(0, KEEP_MAX).sort((a,b) => b.p.localeCompare(a.p));
 writeFileSync(OUT, JSON.stringify({ updated: ok > 0 ? new Date().toISOString() : (previous.updated || null), groups: cfg.groups.map(g => g.name), items: outItems }));
 console.log(`뉴스 ${outItems.length}건 저장 (이번에 찾은 관련 기사 ${found.length}건)`);
