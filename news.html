@@ -115,7 +115,7 @@ function render(){
   [...$('regions').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==st.reg));
   const q=st.q.trim();
   const L=NEWS.filter(x=>(st.reg<0||(x.a||[]).includes(st.reg))&&(!q||(x.t+' '+x.d).includes(q)));
-  if(!L.length){$('list').innerHTML=`<p class="empty">${NEWS.length?'조건에 맞는 기사가 없어요.':'아직 모은 기사가 없어요. 내일 새벽에 다시 확인해 주세요.'}</p>`;return}
+  if(!L.length){$('list').innerHTML=`<p class="empty">${st.reg>=0&&!q?`${esc(REG[st.reg])}의 확인된 부동산 기사가 아직 없습니다. 매일 새벽 갱신됩니다.`:NEWS.length?'조건에 맞는 기사가 없어요.':'아직 모은 기사가 없어요. 내일 새벽에 다시 확인해 주세요.'}</p>`;return}
   let h='',last='';
   for(const x of L.slice(0,st.shown)){
     const k=dayKey(x.p);if(k!==last){h+=`<div class="day">${dayLabel(x.p)}</div>`;last=k}
@@ -127,7 +127,7 @@ function render(){
 }
 
 $('regions').innerHTML=['전체',...REG].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}" aria-pressed="${i==0}">${n}</button>`).join('');
-if(REG.length<2)$('regions').hidden=true;
+
 $('regions').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.reg=+b.dataset.r;st.shown=20;render()};
 $('q').oninput=e=>{st.q=e.target.value;st.shown=20;render()};
 
@@ -135,8 +135,8 @@ fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).then(n=>
   NEWS=(n.items||[]).filter(x=>/^https?:\/\//.test(x.u)).sort((a,b)=>b.p.localeCompare(a.p));
   const today=dayKey(new Date().toISOString()),wk=Date.now()-7*864e5;
   $('stats').innerHTML=[['오늘 기사',NEWS.filter(x=>dayKey(x.p)===today).length],['최근 7일',NEWS.filter(x=>Date.parse(x.p)>wk).length],['재건축·분양',NEWS.filter(x=>Date.parse(x.p)>wk&&/재건축|재개발|분양|청약|정비/.test(x.t)).length]].map(([l,v])=>`<div class="stat"><small>${l}</small><b>${v}<span>건</span></b></div>`).join('');
-  // 지역 버튼에 기사 수 표시, 기사가 없는 지역 버튼은 숨겨요
-  [...$('regions').children].forEach(b=>{const r=+b.dataset.r;const c=r<0?NEWS.length:NEWS.filter(x=>(x.a||[]).includes(r)).length;b.textContent=`${r<0?'전체':REG[r]} ${c}`;b.hidden=r>=0&&!c});
+  // 기사 0건이어도 모든 설정 지역 버튼을 표시해요
+  [...$('regions').children].forEach(b=>{const r=+b.dataset.r;const c=r<0?NEWS.length:NEWS.filter(x=>(x.a||[]).includes(r)).length;b.textContent=`${r<0?'전체':REG[r]} ${c}`;b.hidden=false});
   if(n.updated)$('asof').textContent='마지막 갱신 '+new Date(n.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
   render();
 }).catch(()=>{$('list').innerHTML='<p class="empty">아직 모은 뉴스가 없어요. 잠시 후 다시 열어 주세요.</p>'});
