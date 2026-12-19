@@ -1,8 +1,7 @@
 // 구글 뉴스(RSS) → data/news.json (우리 지역 부동산 뉴스). 키가 필요 없어요.
-// 검색어와 지역 낱말은 config.json 의 지역 버튼(groups)에서 자동으로 만들어요.
-// 구글 뉴스가 응답하지 않으면 기존 news.json 을 그대로 두고 조용히 끝나요.
+// 분당 지역이 명확한 부동산 뉴스만 수집하고 기존 기사에도 같은 조건을 적용해요.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { loadConfig, newsWords, short, ROOT } from './config.mjs';
+import { loadConfig, ROOT } from './config.mjs';
 
 const cfg = loadConfig();
 if (!cfg.ready) { console.log('config.json 이 아직 비어 있어서 뉴스는 건너뛰어요.'); process.exit(0); }
@@ -11,16 +10,20 @@ const RSS = process.env.NEWS_RSS_URL || 'https://news.google.com/rss/search';
 mkdirSync(new URL('data/', ROOT), { recursive: true });
 const OUT = new URL('data/news.json', ROOT);
 
-// 지역 버튼마다 기사 제목에서 찾을 낱말
-const AREAS = newsWords(cfg);
-// 이 낱말만 있어도 기사를 남겨요 (지역 표시 없이 '전체'에만 보여요). 예: 시 이름
-const GENERAL = [...new Set([...cfg.news.general, ...cfg.regions.map(r => r.name.split(/\s+/)).filter(p => p.length === 3).map(p => p[1].replace(/[시군]$/, '')).filter(w => w.length >= 2)])];
-// 검색어: 직접 적은 것이 있으면 그것만, 없으면 지역 낱말 × (아파트, 재건축) 로 만들어요
+// 만남마켓: 분당구임을 제목에서 확인할 수 있는 기사만 수집해요.
+const LOCAL = /분당|미금역/;
+const SEONGNAM = /성남(?:시)?/;
+// 동 이름의 접미사를 제거하지 않아요. 구미(경북), 금곡(타 지역)과 구별합니다.
+const AREAS = cfg.groups.map(g => [...new Set(g.dongs.length ? g.dongs : [g.name])]);
+const OUTSIDE = /경북|경상북도|구미시|형곡(?:동)?|구미옥계|인천|부산|남양주|양산|수원|화성|진주|울산|대구|광주광역시|서울|용인|고양|안산|천안|포항|경산/;
 const QUERIES = cfg.news.queries.length ? cfg.news.queries : (() => {
   const q = new Set();
-  AREAS.forEach(ws => ws.slice(0, 3).forEach(w => { q.add(`${w} 아파트`); q.add(`${w} 재건축`); }));
-  cfg.regions.forEach(r => q.add(`${short(r.name)} 부동산`));
-  GENERAL.forEach(w => q.add(`${w} 아파트`));
+  AREAS.forEach(ws => ws.forEach(w => {
+    q.add('"분당" "' + w + '" 부동산');
+    q.add('"성남" "' + w + '" 아파트');
+    q.add('"분당" "' + w + '" 재건축');
+  }));
+  ['분당 아파트', '분당 재건축', '분당 부동산', '미금역 부동산'].forEach(w => q.add(w));
   cfg.news.extra.forEach(w => q.add(w));
   return [...q].slice(0, 24);
 })();
@@ -66,11 +69,17 @@ async function search(q) {
   }
 }
 
-let old = [];
-if (existsSync(OUT)) { try { old = JSON.parse(readFileSync(OUT, 'utf8')).items || []; } catch {} }
+let previous = {};
+if (existsSync(OUT)) { try { previous = JSON.parse(readFileSync(OUT, 'utf8')); } catch {} }
+let old = previous.items || [];
 // 지역 설정이 바뀌었으면 예전 기사의 지역 표시를 다시 계산해요
 const areasOf = t => AREAS.map((ws, i) => ws.some(w => t.includes(w)) ? i : -1).filter(i => i >= 0);
-const keep = t => { const a = areasOf(t); return (a.length || GENERAL.some(g => t.includes(g))) && RE_WORDS.test(t) && !NOISE.test(t) ? a : null; };
+const keep = t => {
+  if (typeof t !== 'string' || !RE_WORDS.test(t) || NOISE.test(t) || OUTSIDE.test(t)) return null;
+  const a = areasOf(t);
+  // 지역이 불명확하면 기사 수가 줄더라도 노출하지 않습니다.
+  return LOCAL.test(t) || (SEONGNAM.test(t) && a.length) ? a : null;
+};
 old = old.map(x => ({ ...x, a: keep(x.t) })).filter(x => x.a);
 
 const found = [];
@@ -89,7 +98,7 @@ for (const q of QUERIES) {
   }
   await sleep(800);
 }
-if (ok === 0) { console.log('::warning::구글 뉴스를 하나도 받지 못해서 기존 news.json 을 그대로 둡니다.'); process.exit(0); }
+if (ok === 0) console.log('::warning::구글 뉴스 수집 실패: 기존 기사에도 지역 필터를 적용합니다.');
 
 const since = Date.now() - KEEP_DAYS * 864e5;
 const seenU = new Set(), seenT = new Set(), items = [];
@@ -100,5 +109,5 @@ for (const x of [...found, ...old].sort((a, b) => b.p.localeCompare(a.p))) {
   seenU.add(x.u); seenT.add(nt); items.push(x);
 }
 const outItems = items.slice(0, KEEP_MAX);
-writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), groups: cfg.groups.map(g => g.name), items: outItems }));
+writeFileSync(OUT, JSON.stringify({ updated: ok > 0 ? new Date().toISOString() : (previous.updated || null), groups: cfg.groups.map(g => g.name), items: outItems }));
 console.log(`뉴스 ${outItems.length}건 저장 (이번에 찾은 관련 기사 ${found.length}건)`);
