@@ -107,6 +107,7 @@ a{color:inherit}
 .lk b{display:block;font-size:15px}
 .lk small{font-size:12.5px;color:var(--mute)}
 .lk .go{margin-left:auto;color:var(--mute)}
+.lk[hidden]{display:none}
 footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.6;word-break:keep-all}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--wine2);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -162,6 +163,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 <div class="links">
   <a class="lk" href="./"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><span><b id="lMarketT">아파트 실거래가</b><small id="lMarket">매일 새벽 국토부 자료로 갱신</small></span><span class="go">›</span></a>
   <a class="lk dark" href="news.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><span><b id="lNewsT">부동산 뉴스</b><small id="lNews">우리 동네 소식</small></span><span class="go">›</span></a>
+  <a class="lk" id="lBlog" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="ic" style="background:#03c75a;color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>만남부동산 네이버 블로그</b><small>미금역 부동산 정보 · 매물 이야기</small></span><span class="go">›</span></a>
 </div>
 
 <footer id="foot"></footer>
@@ -184,6 +186,7 @@ if(!OFFICE.ceo)$('fPos').parentNode.remove();
 if(OFFICE.logo){$('logo').src=OFFICE.logo;$('logo').alt=OFFICE.name+' 로고';$('logo').hidden=false;document.querySelector('link[rel=icon]').href=OFFICE.logo}
 $('tDate').textContent=`오늘의 ${AREA} 시세`;$('bTitle').textContent=`오늘의 ${AREA}`;
 $('lMarketT').textContent=`${AREA} 아파트 실거래가`;if(CFG.shop)document.querySelector('.links a.lk.dark').insertAdjacentHTML('beforebegin',`<a class="lk" href="shop.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></span><span><b>${T.esc(AREA)} 상가 실거래가</b><small>상가·사무실·건물 매매 · 매일 새벽 갱신</small></span><span class="go">›</span></a>`);$('lNewsT').textContent=`${AREA} 부동산 뉴스`;$('lNews').textContent=`${REGN.join('·')} 소식`;
+try{const blog=new URL(O.blog||'');if(blog.protocol==='https:'&&['blog.naver.com','m.blog.naver.com'].includes(blog.hostname)){$('lBlog').href=blog.href;$('lBlog').hidden=false}}catch{}
 const tel=OFFICE.phone.replace(/[^0-9]/g,''),mob=OFFICE.mobile.replace(/[^0-9]/g,'');
 if(tel){$('fTel').href='tel:'+tel;$('fTel').lastChild.textContent=OFFICE.phone}else $('fTel').remove();
 if(mob){$('fMob').href='tel:'+mob;$('fMob').lastChild.textContent=OFFICE.mobile;$('aSms').href='sms:'+mob}else{$('fMob').remove();$('aSms').remove()}
