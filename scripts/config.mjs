@@ -25,7 +25,7 @@ export function loadConfig() {
     name: s(o.name), ceo: s(o.ceo), position: s(o.position) || '대표 공인중개사',
     regNo: s(o.regNo), bizNo: s(o.bizNo), address: s(o.address), mapQuery: s(o.mapQuery),
     phone: s(o.phone), mobile: s(o.mobile), kakao: s(o.kakao), slogan: s(o.slogan),
-    logo: s(o.logo), photo: s(o.photo), blog: s(o.blog), callMobile: o.callMobile !== false,
+    logo: s(o.logo), photo: s(o.photo), blog: s(o.blog), naverLand: s(o.naverLand), callMobile: o.callMobile !== false,
   };
   // 그림 파일: config에 이름이 없으면 logo.* / profile.* 를 찾아요
   const files = readdirSync(ROOT).filter(f => /\.(png|jpe?g|webp|gif|svg)$/i.test(f));
