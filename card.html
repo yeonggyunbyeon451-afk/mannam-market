@@ -81,7 +81,7 @@ a{color:inherit}
 .deal .nm{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .deal .pr{font-weight:800;font-size:18px;color:#fff;white-space:nowrap}
 .deal .r2{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--goldsoft);margin-top:2px}
-.deal .r2 span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deal .r2 span:first-child{min-width:0;white-space:normal;word-break:keep-all;line-height:1.45}
 .deal .up{color:var(--upd);font-weight:700;white-space:nowrap}
 .nw{display:block;text-decoration:none;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
 .nw:last-of-type{border-bottom:0}
@@ -240,10 +240,10 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   $('lMarket').textContent=`최근 30일 거래 ${all.filter(x=>x.day>latest-30).length}건 · 매일 새벽 갱신`;
   let pool=hot.filter(x=>x.day>latest-14);if(pool.length<3)pool=hot;
   const pick=[...pool].sort((a,b)=>(b.price-b.prev)-(a.price-a.prev)||b.day-a.day).slice(0,3);
-  const py=a=>Math.round(a*.4);
-  $('deals').innerHTML=pick.length?pick.map(x=>`<a class="deal" href="./?q=${encodeURIComponent(x.apt)}"><div class="r1"><span class="nm">${esc(x.apt)}</span><span class="pr">${won(x.price)}</span></div><div class="r2"><span>${esc(x.dong)} · ${Math.round(x.area)}㎡(${py(x.area)}평) · ${x.floor}층 · ${day(x.day)}</span><span class="up">▲${won(x.price-x.prev)}</span></div></a>`).join(''):'<div class="empty">최근 신고가가 없어요</div>';
+  const py=a=>(a/3.305785).toFixed(1);
+  $('deals').innerHTML=pick.length?pick.map(x=>`<a class="deal" href="./?q=${encodeURIComponent(x.apt)}"><div class="r1"><span class="nm">${esc(x.apt)}</span><span class="pr">${won(x.price)}</span></div><div class="r2"><span>${esc(x.dong)} · 전용 ${x.area}㎡ (약 ${py(x.area)}평)<br>${x.floor}층 · ${day(x.day)}</span><span class="up">▲${won(x.price-x.prev)}</span></div></a>`).join(''):'<div class="empty">최근 신고가가 없어요</div>';
   // 띠에 신고가 한 줄씩 돌리기
-  const lines=hot30.sort((a,b)=>b.day-a.day).slice(0,8).map(x=>`<em>신고가</em> ${esc(x.apt)} ${Math.round(x.area)}㎡ ${won(x.price)} <em>▲${won(x.price-x.prev)}</em>`);
+  const lines=hot30.sort((a,b)=>b.day-a.day).slice(0,8).map(x=>`<em>신고가</em> ${esc(x.apt)} 전용 ${x.area}㎡ ${won(x.price)} <em>▲${won(x.price-x.prev)}</em>`);
   const roll=$('roll');let k=0;
   const show=()=>{if(!lines.length)return;const n=document.createElement('div');n.className='in';n.innerHTML=lines[k++%lines.length];const o=roll.firstElementChild;roll.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className='';if(o){o.className='out';setTimeout(()=>o.remove(),600)}}))};
   show();if(lines.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(show,3200);
