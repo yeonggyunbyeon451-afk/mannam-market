@@ -4,41 +4,36 @@
     "ceo": "변영균",
     "position": "대표 공인중개사",
     "phone": "031-782-4000",
-    "mobile": "010-3469-0621",
-    "regNo": "가3604-3-3193",
-    "bizNo": "",
-    "address": "경기도 성남시 분당구 성남대로 165, 천사의도시1차 114호",
-    "kakao": "https://pf.kakao.com/_HxnxmPX/chat",
-    "blog": "https://blog.naver.com/landsh",
-    "naverLand": "https://m.land.naver.com/r/mannambds",
-    "slogan": "분당 미금역 20년 이상 중개 전문가",
-    "callMobile": true,
+    "mobile": "010-4217-0621",
+    "regNo": "가-3604-3-3193",
+    "bizNo": "129-23-55066",
+    "address": "결기도 성남시 분당구 성남대로 165, 114호(금곡동,천사의도시1차)",
+    "kakao": "",
+    "slogan": "",
+    "callMobile": false,
     "logo": "logo.webp",
-   "photo": "profile.jpg.png"
+    "photo": ""
   },
-  "area": "분당 미금역",
-  "color": "#1f5fd1",
+  "area": "미금역 청솔마을",
+  "color": "#3b3f9e",
   "regions": [
     {
       "code": "41135",
-      "name": "성남시 분당구"
+      "name": "경기 성남시 분당구"
     }
   ],
   "groups": [
     {
-      "name": "금곡동",
-      "code": "41135",
-      "dongs": ["금곡동"]
-    },
-    {
-      "name": "구미동",
-      "code": "41135",
-      "dongs": ["구미동"]
-    },
-    {
-      "name": "정자동",
-      "code": "41135",
-      "dongs": ["정자동"]
+      "name": "분당구",
+      "code": "41135"
     }
-  ]
+  ],
+  "news": {
+    "extra": [
+      "미금역",
+      "청솔마을",
+      "까치마을"
+    ]
+  },
+  "shop": true
 }
